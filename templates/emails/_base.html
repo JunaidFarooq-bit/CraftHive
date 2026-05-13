@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+</head>
+<body style="margin:0;padding:0;font-family:Inter,Helvetica,Arial,sans-serif;background:#FAFAF7;color:#1A1A1A;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"
+               style="max-width:600px;background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.05);">
+          <tr>
+            <td style="padding:24px 32px;border-bottom:1px solid #E5E0D8;">
+              <strong style="font-family:'Playfair Display',Georgia,serif;font-size:20px;color:#2D6A4F;">{{ site_name }}</strong>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px;line-height:1.6;font-size:15px;">
+              {% block content %}{% endblock %}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:16px 32px;border-top:1px solid #E5E0D8;font-size:12px;color:#6B7280;">
+              You are receiving this email from {{ site_name }}. Handcrafted with love, delivered with trust.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

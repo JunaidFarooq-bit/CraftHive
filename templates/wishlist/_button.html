@@ -1,0 +1,20 @@
+{% if is_buyer %}
+<form method="POST" action="{% url 'wishlist:toggle' product.pk %}" class="wishlist-form">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}" />
+  <button type="submit"
+          class="wishlist-btn {% if in_wishlist %}wishlist-btn--active{% endif %} {{ css_class }}"
+          aria-pressed="{{ in_wishlist|yesno:'true,false' }}"
+          aria-label="{% if in_wishlist %}Remove from wishlist{% else %}Save to wishlist{% endif %}"
+          title="{% if in_wishlist %}Remove from wishlist{% else %}Save to wishlist{% endif %}">
+    <i class="bi {% if in_wishlist %}bi-heart-fill{% else %}bi-heart{% endif %}" aria-hidden="true"></i>
+  </button>
+</form>
+{% else %}
+<a href="{% url 'account_login' %}?next={{ next|urlencode }}"
+   class="wishlist-btn {{ css_class }}"
+   aria-label="Sign in to save to wishlist"
+   title="Sign in to save to wishlist">
+  <i class="bi bi-heart" aria-hidden="true"></i>
+</a>
+{% endif %}

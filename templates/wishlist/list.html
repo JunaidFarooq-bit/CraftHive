@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load wishlist_tags %}
+
+{% block title %}My Wishlist{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <h1>My Wishlist</h1>
+    {% if items %}
+      <p class="text-muted">{{ page_obj.paginator.count }} saved item{{ page_obj.paginator.count|pluralize }}</p>
+    {% endif %}
+  </div>
+
+  {% if items %}
+    <div class="product-grid">
+      {% for item in items %}
+        {% with product=item.product %}
+        <article class="product-card">
+          <a href="{{ product.get_absolute_url }}" class="product-card__img-link">
+            {% if product.image %}
+              <img src="{{ product.image.url }}" alt="{{ product.title }}" class="product-card__img" loading="lazy" />
+            {% else %}
+              <div class="product-card__img-placeholder">
+                <i class="bi bi-image" aria-hidden="true"></i>
+              </div>
+            {% endif %}
+            {% wishlist_button product "wishlist-btn--floating" %}
+          </a>
+
+          <div class="product-card__body">
+            {% if product.artisan.is_verified %}
+              <span class="badge badge--verified" title="Verified by CraftHive">
+                <i class="bi bi-patch-check-fill" aria-hidden="true"></i> Verified
+              </span>
+            {% endif %}
+
+            <h2 class="product-card__title">
+              <a href="{{ product.get_absolute_url }}">{{ product.title }}</a>
+            </h2>
+            <p class="product-card__artisan">by <a href="{{ product.artisan.get_absolute_url }}">{{ product.artisan.store_name }}</a></p>
+            <p class="product-card__price">{{ product.formatted_price }}</p>
+
+            <div class="product-card__actions">
+              {% if product.is_in_stock %}
+                <form method="POST" action="{% url 'orders:add_to_cart' product.pk %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn--primary btn--sm btn--full">Add to Cart</button>
+                </form>
+              {% else %}
+                <span class="badge badge--out-of-stock">Out of Stock</span>
+              {% endif %}
+
+              <form method="POST" action="{% url 'wishlist:remove' product.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+                <button type="submit" class="btn btn--ghost btn--sm btn--full">Remove</button>
+              </form>
+            </div>
+          </div>
+        </article>
+        {% endwith %}
+      {% endfor %}
+    </div>
+
+    {% include 'partials/pagination.html' %}
+
+  {% else %}
+    <div class="empty-state">
+      <i class="bi bi-heart empty-state__icon" aria-hidden="true"></i>
+      <h3>Your wishlist is empty</h3>
+      <p>Save handmade products you love by tapping the heart on any product card.</p>
+      <a href="{% url 'products:home' %}" class="btn btn--primary">Browse Products</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

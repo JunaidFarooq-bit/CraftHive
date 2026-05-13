@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}My Products{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <h1>My Products</h1>
+    <a href="{% url 'artisans:product_create' %}" class="btn btn--primary">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> Add Product
+    </a>
+  </div>
+
+  {% if products %}
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Status</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+        <tr>
+          <td>
+            <div class="table-product">
+              {% if product.image %}
+                <img src="{{ product.image.url }}" alt="" class="table-product__img" />
+              {% else %}
+                <div class="table-product__img table-product__img--placeholder">
+                  <i class="bi bi-image" aria-hidden="true"></i>
+                </div>
+              {% endif %}
+              <strong>{{ product.title }}</strong>
+            </div>
+          </td>
+          <td>{{ product.category|default:'—' }}</td>
+          <td>{{ product.formatted_price }}</td>
+          <td>{{ product.stock_quantity }}</td>
+          <td>
+            {% if product.is_active %}
+              <span class="badge badge--active">Active</span>
+            {% else %}
+              <span class="badge badge--inactive">Hidden</span>
+            {% endif %}
+          </td>
+          <td class="text-right">
+            <div class="table-actions">
+              <a href="{{ product.get_absolute_url }}" class="btn btn--ghost btn--xs" target="_blank" rel="noopener">View</a>
+              <a href="{% url 'artisans:product_edit' product.slug %}" class="btn btn--outline btn--xs">Edit</a>
+              <a href="{% url 'artisans:product_delete' product.slug %}" class="btn btn--danger btn--xs">Remove</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include 'partials/pagination.html' %}
+
+  {% else %}
+  <div class="empty-state">
+    <i class="bi bi-box-seam empty-state__icon" aria-hidden="true"></i>
+    <h3>No products yet</h3>
+    <p>Start by adding your first handmade product.</p>
+    <a href="{% url 'artisans:product_create' %}" class="btn btn--primary">Add your first product</a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

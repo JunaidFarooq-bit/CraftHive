@@ -1,0 +1,11 @@
+Hi {{ order.shipping_name }},
+
+The payment for order {{ order.order_number }} did not go through.
+
+Amount: PKR {{ payment.amount|floatformat:0 }}
+Method: {{ payment.get_gateway_display }}
+{% if payment.error_message %}Reason: {{ payment.error_message }}{% endif %}
+
+Your order is still saved — sign in to retry payment or pick a different method.
+
+— {{ site_name }}

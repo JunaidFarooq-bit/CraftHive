@@ -1,0 +1,10 @@
+Hi {{ order.shipping_name }},
+
+The status of your order {{ order.order_number }} has changed to {{ order.get_status_display }}.
+
+Total: PKR {{ order.total_amount|floatformat:0 }}
+Payment: {{ order.get_payment_method_display }}
+
+You can track this order in your account on {{ site_name }}.
+
+— {{ site_name }}

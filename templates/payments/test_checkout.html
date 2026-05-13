@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Test Sandbox — Simulated Gateway{% endblock %}
+
+{% block content %}
+<div class="container container--narrow">
+  <div class="form-page">
+    <span class="badge badge--inactive">SANDBOX — no real money moves</span>
+    <h1>Simulated payment gateway</h1>
+    <p class="text-muted">
+      You are seeing this page because <code>PAYMENTS_TEST_MODE=True</code>.
+      Choose an outcome to continue the flow as if a real provider had returned that result.
+    </p>
+
+    <table class="data-table" style="margin: var(--space-4) 0;">
+      <tr><th>Order</th><td>{{ payment.order.order_number }}</td></tr>
+      <tr><th>Amount</th><td>PKR {{ payment.amount|floatformat:0 }}</td></tr>
+      <tr><th>Reference</th><td>{{ payment.transaction_ref }}</td></tr>
+      <tr><th>Method</th><td>{{ payment.get_gateway_display }}</td></tr>
+    </table>
+
+    <form method="POST" class="form-page__actions">
+      {% csrf_token %}
+      <button type="submit" name="outcome" value="success"   class="btn btn--primary">Approve payment</button>
+      <button type="submit" name="outcome" value="failed"    class="btn btn--danger btn--ghost">Decline</button>
+      <button type="submit" name="outcome" value="cancelled" class="btn btn--ghost">Cancel</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

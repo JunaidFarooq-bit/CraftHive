@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{% block meta_description %}CraftHive — Handmade products from local Pakistani artisans{% endblock %}" />
+  <title>{% block title %}CraftHive{% endblock %} | Handcrafted with Love</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS (for crispy-forms layout) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Project Stylesheet -->
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- ================================================================
+     NAVBAR
+================================================================ -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="navbar__container">
+
+    <!-- Logo -->
+    <a href="{% url 'products:home' %}" class="navbar__logo">
+      <span class="navbar__logo-mark" aria-hidden="true">CH</span>
+      <span class="navbar__logo-text">CraftHive</span>
+    </a>
+
+    <!-- Search Bar (center) -->
+    <form class="navbar__search" method="GET" action="{% url 'products:home' %}" role="search">
+      <input
+        type="search"
+        name="q"
+        class="navbar__search-input"
+        placeholder="Search handmade products…"
+        value="{{ request.GET.q }}"
+        aria-label="Search products"
+      />
+      <button type="submit" class="navbar__search-btn" aria-label="Submit search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </form>
+
+    <!-- Right Actions -->
+    <div class="navbar__actions">
+
+      <!-- Wishlist & Cart (buyers only) -->
+      {% if user.is_authenticated and user.is_buyer %}
+      <a href="{% url 'wishlist:list' %}" class="navbar__cart" aria-label="Wishlist">
+        <i class="bi bi-heart" aria-hidden="true" style="font-size:1.25rem"></i>
+        {% if wishlist_count > 0 %}
+          <span class="navbar__cart-badge">{{ wishlist_count }}</span>
+        {% endif %}
+      </a>
+      <a href="{% url 'orders:cart' %}" class="navbar__cart" aria-label="Shopping cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        {% if cart_count > 0 %}
+          <span class="navbar__cart-badge">{{ cart_count }}</span>
+        {% endif %}
+      </a>
+      {% endif %}
+
+      <!-- Auth Links -->
+      {% if user.is_authenticated %}
+        <div class="navbar__dropdown">
+          <button class="navbar__profile-btn" aria-haspopup="true" aria-expanded="false" id="profile-menu-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            {{ user.first_name|default:user.email }}
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <ul class="navbar__dropdown-menu" id="profile-menu" role="menu">
+            {% if user.is_artisan %}
+              <li><a href="{% url 'artisans:dashboard' %}" role="menuitem">Dashboard</a></li>
+              <li><a href="{% url 'artisans:product_list' %}" role="menuitem">My Products</a></li>
+              <li><a href="{% url 'artisans:order_list' %}" role="menuitem">Orders Received</a></li>
+            {% else %}
+              <li><a href="{% url 'orders:history' %}" role="menuitem">My Orders</a></li>
+              <li><a href="{% url 'wishlist:list' %}" role="menuitem">My Wishlist</a></li>
+            {% endif %}
+            <li><a href="{% url 'accounts:profile' %}" role="menuitem">Profile</a></li>
+            <li class="navbar__dropdown-divider"></li>
+            <li>
+              <form method="POST" action="{% url 'account_logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="navbar__logout-btn" role="menuitem">Sign out</button>
+              </form>
+            </li>
+          </ul>
+        </div>
+      {% else %}
+        <a href="{% url 'account_login' %}" class="btn btn--outline btn--sm">Sign in</a>
+        <a href="{% url 'account_signup' %}" class="btn btn--primary btn--sm">Join</a>
+      {% endif %}
+
+    </div><!-- /navbar__actions -->
+  </div><!-- /navbar__container -->
+</nav>
+
+<!-- ================================================================
+     FLASH MESSAGES
+================================================================ -->
+{% if messages %}
+<div class="messages-container" aria-live="polite">
+  {% for message in messages %}
+  <div class="alert alert--{{ message.tags }}" role="alert">
+    {{ message }}
+    <button class="alert__close" onclick="this.parentElement.remove()" aria-label="Dismiss">
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- ================================================================
+     MAIN CONTENT
+================================================================ -->
+<main id="main-content">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="footer">
+  <div class="footer__container">
+    <div class="footer__brand">
+      <span class="footer__logo">CraftHive</span>
+      <p class="footer__tagline">Handcrafted with love, delivered with trust.</p>
+    </div>
+
+    <div class="footer__links">
+      <div class="footer__col">
+        <h4 class="footer__col-title">Explore</h4>
+        <ul>
+          <li><a href="{% url 'products:home' %}">All Products</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Sell</h4>
+        <ul>
+          {% if user.is_artisan %}
+            <li><a href="{% url 'artisans:dashboard' %}">Dashboard</a></li>
+          {% else %}
+            <li><a href="{% url 'account_signup' %}">Become an Artisan</a></li>
+          {% endif %}
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Follow</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <p>© {% now "Y" %} CraftHive. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Bootstrap JS bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Project JS -->
+<script src="{% static 'js/cart.js' %}"></script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

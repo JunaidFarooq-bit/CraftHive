@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Checkout — Step {{ step }} of 2{% endblock %}
+
+{% block content %}
+<div class="container container--narrow">
+  <h1>Checkout</h1>
+
+  <!-- Step indicator -->
+  <div class="step-indicator">
+    <div class="step-indicator__step {% if step >= 1 %}step-indicator__step--active{% endif %}">
+      <span class="step-indicator__num">1</span>
+      <span class="step-indicator__label">Shipping</span>
+    </div>
+    <div class="step-indicator__line"></div>
+    <div class="step-indicator__step {% if step >= 2 %}step-indicator__step--active{% endif %}">
+      <span class="step-indicator__num">2</span>
+      <span class="step-indicator__label">Payment</span>
+    </div>
+  </div>
+
+  <div class="checkout-layout">
+
+    <!-- Left: Form -->
+    <div class="checkout-form">
+
+      {% if step == 1 %}
+        <h2>Shipping Details</h2>
+        <form method="POST" novalidate>
+          {% csrf_token %}
+          {{ shipping_form|crispy }}
+          <button type="submit" class="btn btn--primary btn--lg">Continue to Payment</button>
+        </form>
+
+      {% elif step == 2 %}
+        <div class="checkout-summary-box">
+          <h3>Shipping to</h3>
+          <p>{{ shipping_data.shipping_name }} — {{ shipping_data.shipping_phone }}</p>
+          <p>{{ shipping_data.shipping_address }}, {{ shipping_data.shipping_city }}</p>
+        </div>
+
+        <h2>Payment Method</h2>
+        <p class="text-muted">You will be redirected to the secure payment page after submitting.</p>
+
+        <form method="POST" novalidate class="payment-method-form">
+          {% csrf_token %}
+
+          <div class="payment-options">
+            {% for radio in payment_form.payment_method %}
+              <label class="payment-option">
+                {{ radio.tag }}
+                <span class="payment-option__icon" aria-hidden="true">
+                  {% if radio.choice_value == 'jazzcash' %}<i class="bi bi-phone"></i>
+                  {% elif radio.choice_value == 'easypaisa' %}<i class="bi bi-wallet2"></i>
+                  {% else %}<i class="bi bi-credit-card-2-front"></i>{% endif %}
+                </span>
+                <span class="payment-option__body">
+                  <strong>{{ radio.choice_label }}</strong>
+                  <small class="text-muted">
+                    {% if radio.choice_value == 'jazzcash' %}Pay using your JazzCash mobile account.
+                    {% elif radio.choice_value == 'easypaisa' %}Pay using your EasyPaisa mobile account or OTC voucher.
+                    {% else %}Visa, Mastercard, and other major cards (processed by Safepay).{% endif %}
+                  </small>
+                </span>
+              </label>
+            {% endfor %}
+          </div>
+
+          {% if payment_form.payment_method.errors %}
+            <div class="invalid-feedback d-block">{{ payment_form.payment_method.errors|join:" " }}</div>
+          {% endif %}
+
+          <p class="text-muted form-hint">
+            <i class="bi bi-shield-lock" aria-hidden="true"></i>
+            Payments are processed by the chosen provider over a secure connection. CraftHive never sees your card or wallet PIN.
+          </p>
+
+          <button type="submit" class="btn btn--primary btn--lg">Place order &amp; pay</button>
+        </form>
+
+      {% endif %}
+    </div>
+
+    <!-- Right: Order Summary -->
+    <aside class="checkout-aside">
+      <h3>Order Summary</h3>
+      {% for item in cart %}
+      <div class="checkout-item">
+        <span>{{ item.title }} &times; {{ item.qty }}</span>
+        <span>PKR {{ item.subtotal|floatformat:0 }}</span>
+      </div>
+      {% endfor %}
+      <div class="checkout-total">
+        <strong>Total</strong>
+        <strong>PKR {{ cart.total|floatformat:0 }}</strong>
+      </div>
+    </aside>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,108 @@
+CraftHive — MVP Polish Progress
+================================
+
+LEGEND: [x] done  [~] in progress  [ ] pending
+
+Step 0 — Foundation (settings, .env, .gitignore, base layout)
+-------------------------------------------------------------
+[x] Create .env.example
+[x] Create .env (dev)
+[x] Create .gitignore
+[x] Fix duplicate ACCOUNT_EMAIL_VERIFICATION in settings/base.py
+[x] Remove emoji from base.html (navbar logo, footer logo)
+[x] Switch to Bootstrap Icons CDN for icons
+
+App 1 — accounts (DONE)
+-----------------------
+[x] Move CustomUser import to module level in forms.py
+[x] Add phone placeholder to signup + profile forms
+[x] Strengthen signal: create ArtisanProfile any save when user_type == artisan
+[x] Polish profile.html (clean separators, professional layout)
+[x] admin.py already clean (no emojis)
+    NOTE: try/except fallbacks in artisan views handled in App 3
+
+App 2 — core (DONE)
+-------------------
+[x] Bugfix: apps/core/admin.py wrongly contained a duplicate AppConfig class
+[x] Mixins reviewed — clean as-is
+
+App 3 — artisans (DONE)
+------------------------
+[x] Removed inline profile-create fallbacks; signal now guarantees profile
+[x] Extracted _orders_for_artisan helper; deduped queryset logic
+[x] ProductDeleteView → proper DeleteView (was UpdateView), still soft-delete
+[x] ArtisanOrderStatusForm restricts choices to Processing/Shipped only
+[x] Removed emojis from admin action descriptions
+[x] Rewrote dashboard.html, order_list.html, product_list.html, store.html, order_status_form.html — Bootstrap Icons, no emojis
+
+App 4 — products (DONE)
+------------------------
+[x] Removed duplicate `from django.db import models`
+[x] Added _resize_image_field() helper using Pillow (cap 1200x1200, JPEG q85, EXIF respected)
+[x] Product.save() now resizes uploaded images on create/update
+[x] ArtisanProfile.save() reuses the helper (cap 600x600 for avatars)
+[x] Category.icon repurposed as Bootstrap Icon class (e.g. `bi-palette`); max_length 10→40 — needs migration
+[x] Rewrote home.html, detail.html — Bootstrap Icons, pluralize filters, paginator preserves filters
+
+App 5 — orders (DONE)
+----------------------
+[x] CheckoutView refactored: split into clean handlers, atomic _place_order
+[x] Stock locked via select_for_update inside transaction; oversell-proof
+[x] Inventory re-validated at place-time; rollback + error if depleted
+[x] Cart got product_ids() helper for the lock query
+[x] orders/admin.py emoji-free
+[x] Removed dead TODO email-stub in Order.save()
+[x] Templates: cart, checkout, confirmation, history — Bootstrap Icons, no emojis
+
+App 6 — templates / static (DONE)
+----------------------------------
+[x] Bootstrap Icons CDN added in base.html
+[x] Swept every template — zero emojis remain in active code
+[x] Added .text-right, placeholder, .dot-sep utilities
+[x] account/confirm_email.html and verification_sent.html cleaned
+
+Step 7 — Smoke test (DONE)
+--------------------------
+[x] pip install -r requirements/base.txt — ok
+[x] python manage.py check — 0 issues
+[x] makemigrations — generated 0002_alter_category_icon
+[x] migrate — applied cleanly
+[x] runserver — served /, /accounts/login/, /accounts/signup/ as 200
+[x] auth-protected paths /orders/cart/, /admin/ correctly 302 to login
+
+Future features (after MVP polish complete)
+-------------------------------------------
+Search & Filters polish (DONE)
+  [x] ProductSearchForm: added sort, in_stock; clean() validates min<=max
+  [x] Search now matches artisan store_name in addition to title/description
+  [x] ProductListView: SORT_MAP, subcategory rollup, active-filter chips, paginator preserves filters
+  [x] home.html: subcategory pill row, in-stock toggle, sort dropdown, chip bar with remove links, always shows count
+  [x] CSS: subcat pills, filter-chips, .visually-hidden a11y helper
+  [x] Smoke tested: /, /?q, /?sort, /?in_stock, /?min>max, /?min=abc — all 200
+
+Wishlist (DONE)
+  [x] New app apps.wishlist with WishlistItem(user, product) + unique_together
+  [x] Toggle + remove + list views; LoginRequired everywhere
+  [x] Open-redirect protection on `next` (must start with single `/`)
+  [x] Context processor `wishlist_ids` (1 query/req, cached on request)
+  [x] {% wishlist_button product %} inclusion tag with floating + lg variants
+  [x] Hearts wired into home, store, detail, wishlist list
+  [x] Navbar: heart icon with count badge + dropdown link for buyers
+  [x] Admin registered with autocomplete
+  [x] Migration 0001_initial applied
+  [x] End-to-end smoke: 7/7 checks pass (toggle, remove, badge, active state, open-redirect)
+
+Reviews (purchase-verified) (DONE)
+  [x] New app apps.reviews with Review(buyer, product, rating, title, body)
+  [x] unique_together(buyer, product) — one review per buyer per product
+  [x] buyer_can_review() helper: requires ≥1 OrderItem on a DELIVERED order
+  [x] ReviewForm with crispy + radio star widget
+  [x] CreateView gates on eligibility, redirects with messages on duplicate / ineligible
+  [x] UpdateView/DeleteView restricted to author (404 on cross-user)
+  [x] {% stars %} template tag with full/half/empty + a11y label
+  [x] Wired into product detail: rating row, summary card, reviews list, your-review card, write/edit CTA
+  [x] Order history shows "Write a review" link on delivered items
+  [x] Migration 0001_initial applied
+  [x] End-to-end smoke: 11/11 checks pass (eligibility, dup, edit, cross-user, aggregate, render, delete)
+
+[ ] Email notifications

@@ -1,0 +1,11 @@
+{% extends 'emails/_base.html' %}
+{% block content %}
+<h1 style="font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:0 0 16px;">
+  Your store is verified
+</h1>
+<p>Hi {{ artisan.user.first_name|default:artisan.store_name }},</p>
+<p>Great news — your CraftHive store <strong>{{ artisan.store_name }}</strong> has been
+  verified. Your products are now visible to all buyers across {{ site_name }}.</p>
+<p>You can manage your store and add more products from your dashboard.</p>
+<p style="font-size:13px;color:#6B7280;">— The {{ site_name }} team</p>
+{% endblock %}

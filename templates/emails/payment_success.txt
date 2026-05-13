@@ -1,0 +1,11 @@
+Hi {{ order.shipping_name }},
+
+Payment received for order {{ order.order_number }}.
+
+Amount:    PKR {{ payment.amount|floatformat:0 }}
+Method:    {{ payment.get_gateway_display }}
+Reference: {{ payment.gateway_ref|default:payment.transaction_ref }}
+
+The artisan has been notified and will start preparing your items.
+
+— {{ site_name }}

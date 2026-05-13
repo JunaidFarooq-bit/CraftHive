@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load wishlist_tags %}
+{% load review_tags %}
+
+{% block title %}{{ product.title }}{% endblock %}
+{% block meta_description %}{{ product.description|truncatechars:150 }}{% endblock %}
+
+{% block content %}
+<div class="container container--narrow">
+  <div class="product-detail">
+
+    <!-- Image -->
+    <div class="product-detail__gallery">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.title }}" class="product-detail__img" />
+      {% else %}
+        <div class="product-detail__img-placeholder">
+          <i class="bi bi-image" aria-hidden="true"></i>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Info -->
+    <div class="product-detail__info">
+      <div class="product-detail__meta">
+        <a href="{{ product.artisan.get_absolute_url }}" class="product-detail__artisan-link">
+          {{ product.artisan.store_name }}
+        </a>
+        {% if product.artisan.is_verified %}
+          <span class="badge badge--verified" title="Verified by CraftHive">
+            <i class="bi bi-patch-check-fill" aria-hidden="true"></i> Verified
+          </span>
+        {% endif %}
+        {% if product.category %}
+          <span class="product-detail__cat">{{ product.category.name }}</span>
+        {% endif %}
+      </div>
+
+      <h1 class="product-detail__title">{{ product.title }}</h1>
+
+      {% if review_summary.count %}
+      <p class="product-detail__rating">
+        {% stars review_summary.avg %}
+        <span class="text-muted">
+          {{ review_summary.avg|floatformat:1 }} ({{ review_summary.count }} review{{ review_summary.count|pluralize }})
+        </span>
+      </p>
+      {% endif %}
+
+      <p class="product-detail__price">{{ product.formatted_price }}</p>
+
+      {% if product.is_in_stock %}
+        <p class="product-detail__stock product-detail__stock--in">
+          <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+          In stock ({{ product.stock_quantity }} available)
+        </p>
+      {% else %}
+        <p class="product-detail__stock product-detail__stock--out">
+          <i class="bi bi-x-circle-fill" aria-hidden="true"></i>
+          Out of stock
+        </p>
+      {% endif %}
+
+      <div class="product-detail__desc">
+        {{ product.description|linebreaks }}
+      </div>
+
+      <!-- Add to Cart + Wishlist -->
+      <div class="product-detail__cta">
+        {% if product.is_in_stock %}
+          {% if user.is_authenticated and user.is_buyer %}
+            <form method="POST" action="{% url 'orders:add_to_cart' product.pk %}" class="product-detail__cart-form">
+              {% csrf_token %}
+              <button type="submit" class="btn btn--primary btn--lg">Add to Cart</button>
+            </form>
+          {% elif not user.is_authenticated %}
+            <a href="{% url 'account_login' %}?next={{ request.path }}" class="btn btn--primary btn--lg">Sign in to Buy</a>
+          {% else %}
+            <p class="text-muted">Artisans cannot purchase products.</p>
+          {% endif %}
+        {% endif %}
+        {% wishlist_button product "wishlist-btn--lg" %}
+      </div>
+
+      <!-- Artisan Card -->
+      <div class="artisan-card">
+        {% if product.artisan.profile_picture %}
+          <img src="{{ product.artisan.profile_picture.url }}" alt="{{ product.artisan.store_name }}" class="artisan-card__avatar" />
+        {% else %}
+          <div class="artisan-card__avatar-placeholder">
+            <i class="bi bi-person-circle" aria-hidden="true"></i>
+          </div>
+        {% endif %}
+        <div>
+          <h3 class="artisan-card__name">
+            <a href="{{ product.artisan.get_absolute_url }}">{{ product.artisan.store_name }}</a>
+          </h3>
+          <p class="artisan-card__bio">{{ product.artisan.bio|truncatechars:120 }}</p>
+          <p class="artisan-card__count">{{ product.artisan.total_products }} active product{{ product.artisan.total_products|pluralize }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /product-detail -->
+
+  <!-- Reviews -->
+  <section class="reviews-section">
+    <div class="reviews-section__header">
+      <h2 class="section-title">Customer Reviews</h2>
+
+      {% if user_review %}
+        <a href="{% url 'reviews:edit' user_review.pk %}" class="btn btn--outline btn--sm">
+          <i class="bi bi-pencil" aria-hidden="true"></i> Edit your review
+        </a>
+      {% elif can_review %}
+        <a href="{% url 'reviews:create' product.pk %}" class="btn btn--primary btn--sm">
+          <i class="bi bi-pencil-square" aria-hidden="true"></i> Write a review
+        </a>
+      {% endif %}
+    </div>
+
+    {% if review_summary.count %}
+    <div class="reviews-summary">
+      <div class="reviews-summary__score">
+        <span class="reviews-summary__avg">{{ review_summary.avg|floatformat:1 }}</span>
+        <span class="reviews-summary__max">/ 5</span>
+      </div>
+      <div>
+        {% stars review_summary.avg %}
+        <p class="text-muted">Based on {{ review_summary.count }} verified review{{ review_summary.count|pluralize }}.</p>
+      </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No reviews yet. {% if can_review %}Be the first to share your experience.{% endif %}</p>
+    {% endif %}
+
+    {% if user_review %}
+    <article class="review-card review-card--mine">
+      <header class="review-card__head">
+        <div>
+          {% stars user_review.rating %}
+          <strong class="review-card__title">{{ user_review.title }}</strong>
+        </div>
+        <span class="badge badge--verified">Your review</span>
+      </header>
+      <p class="review-card__body">{{ user_review.body|linebreaksbr }}</p>
+      <p class="review-card__meta text-muted">
+        Posted {{ user_review.created_at|date:"F j, Y" }}{% if user_review.updated_at != user_review.created_at %} · edited{% endif %}
+      </p>
+    </article>
+    {% endif %}
+
+    {% for review in reviews %}
+      {% if review.pk != user_review.pk %}
+      <article class="review-card">
+        <header class="review-card__head">
+          <div>
+            {% stars review.rating %}
+            <strong class="review-card__title">{{ review.title }}</strong>
+          </div>
+          <span class="text-muted">{{ review.created_at|date:"M j, Y" }}</span>
+        </header>
+        <p class="review-card__body">{{ review.body|linebreaksbr }}</p>
+        <p class="review-card__meta text-muted">
+          By {{ review.buyer.first_name|default:review.buyer.email }}
+        </p>
+      </article>
+      {% endif %}
+    {% endfor %}
+  </section>
+
+  <!-- Related Products -->
+  {% if related_products %}
+  <section class="related-products">
+    <h2 class="section-title">More from {{ product.artisan.store_name }}</h2>
+    <div class="product-grid product-grid--4">
+      {% for rp in related_products %}
+      <article class="product-card product-card--sm">
+        <a href="{{ rp.get_absolute_url }}">
+          {% if rp.image %}
+            <img src="{{ rp.image.url }}" alt="{{ rp.title }}" class="product-card__img" loading="lazy" />
+          {% else %}
+            <div class="product-card__img-placeholder product-card__img-placeholder--sm">
+              <i class="bi bi-image" aria-hidden="true"></i>
+            </div>
+          {% endif %}
+          <p class="product-card__title product-card__title--sm">{{ rp.title }}</p>
+          <p class="product-card__price">{{ rp.formatted_price }}</p>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+</div>
+{% endblock %}

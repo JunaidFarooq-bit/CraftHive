@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% if mode == 'edit' %}Edit Review{% else %}Write a Review{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container container--narrow">
+  <div class="form-page">
+    <h1>{% if mode == 'edit' %}Edit your review{% else %}Write a review{% endif %}</h1>
+    <p class="text-muted">
+      For <strong>{{ product.title }}</strong> by
+      <a href="{{ product.artisan.get_absolute_url }}">{{ product.artisan.store_name }}</a>
+    </p>
+
+    <form method="POST" novalidate class="review-form">
+      {% csrf_token %}
+
+      <fieldset class="review-form__rating">
+        <legend class="form-label">Your rating</legend>
+        <div class="rating-input">
+          {% for radio in form.rating %}
+            <label class="rating-input__option">
+              {{ radio.tag }}
+              <span class="rating-input__star" aria-hidden="true">
+                <i class="bi bi-star-fill"></i>
+              </span>
+              <span class="visually-hidden">{{ radio.choice_label }}</span>
+            </label>
+          {% endfor %}
+        </div>
+        {% if form.rating.errors %}
+          <div class="invalid-feedback d-block">{{ form.rating.errors|join:" " }}</div>
+        {% endif %}
+      </fieldset>
+
+      {{ form.title|as_crispy_field }}
+      {{ form.body|as_crispy_field }}
+
+      <div class="form-page__actions">
+        <button type="submit" class="btn btn--primary">
+          {% if mode == 'edit' %}Save changes{% else %}Publish review{% endif %}
+        </button>
+        <a href="{{ product.get_absolute_url }}" class="btn btn--ghost">Cancel</a>
+        {% if mode == 'edit' %}
+          <a href="{% url 'reviews:delete' object.pk %}" class="btn btn--danger btn--ghost">Delete review</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

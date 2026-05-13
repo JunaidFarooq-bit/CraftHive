@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Orders Received{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <h1>Orders Received</h1>
+  </div>
+
+  {% if orders %}
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Customer</th>
+          <th>City</th>
+          <th>Amount</th>
+          <th>Payment</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th class="text-right">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td><strong>{{ order.order_number }}</strong></td>
+          <td>{{ order.shipping_name }}</td>
+          <td>{{ order.shipping_city }}</td>
+          <td>PKR {{ order.total_amount|floatformat:0 }}</td>
+          <td>{{ order.get_payment_method_display }}</td>
+          <td><span class="status-badge status-badge--{{ order.status }}">{{ order.get_status_display }}</span></td>
+          <td>{{ order.created_at|date:"M d, Y" }}</td>
+          <td class="text-right">
+            <a href="{% url 'artisans:order_update' order.order_number %}" class="btn btn--outline btn--xs">Update</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include 'partials/pagination.html' %}
+  {% else %}
+  <div class="empty-state">
+    <i class="bi bi-inbox empty-state__icon" aria-hidden="true"></i>
+    <h3>No orders yet</h3>
+    <p>You will see orders here as soon as buyers purchase your products.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

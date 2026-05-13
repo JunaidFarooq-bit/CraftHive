@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load wishlist_tags %}
+
+{% block title %}{{ artisan.store_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <!-- Store Header -->
+  <div class="store-header">
+    {% if artisan.profile_picture %}
+      <img src="{{ artisan.profile_picture.url }}" alt="{{ artisan.store_name }}" class="store-header__avatar" />
+    {% else %}
+      <div class="store-header__avatar-placeholder">
+        <i class="bi bi-shop" aria-hidden="true"></i>
+      </div>
+    {% endif %}
+    <div class="store-header__info">
+      <h1 class="store-header__name">
+        {{ artisan.store_name }}
+        {% if artisan.is_verified %}
+          <span class="badge badge--verified" title="Verified by CraftHive">
+            <i class="bi bi-patch-check-fill" aria-hidden="true"></i> Verified
+          </span>
+        {% endif %}
+      </h1>
+      {% if artisan.bio %}<p class="store-header__bio">{{ artisan.bio }}</p>{% endif %}
+      <p class="store-header__count">{{ products|length }} product{{ products|length|pluralize }}</p>
+    </div>
+  </div>
+
+  <!-- Products -->
+  {% if products %}
+    <div class="product-grid">
+      {% for product in products %}
+      <article class="product-card">
+        <a href="{{ product.get_absolute_url }}" class="product-card__img-link">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.title }}" class="product-card__img" loading="lazy" />
+          {% else %}
+            <div class="product-card__img-placeholder">
+              <i class="bi bi-image" aria-hidden="true"></i>
+            </div>
+          {% endif %}
+          {% wishlist_button product "wishlist-btn--floating" %}
+        </a>
+        <div class="product-card__body">
+          <h2 class="product-card__title"><a href="{{ product.get_absolute_url }}">{{ product.title }}</a></h2>
+          <p class="product-card__price">{{ product.formatted_price }}</p>
+          {% if user.is_authenticated and user.is_buyer and product.is_in_stock %}
+          <form method="POST" action="{% url 'orders:add_to_cart' product.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn--primary btn--sm btn--full">Add to Cart</button>
+          </form>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><p>This artisan hasn't listed any products yet.</p></div>
+  {% endif %}
+</div>
+{% endblock %}

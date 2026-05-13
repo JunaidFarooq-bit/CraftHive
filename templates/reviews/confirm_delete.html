@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Review{% endblock %}
+
+{% block content %}
+<div class="container container--narrow">
+  <div class="confirm-page">
+    <h1>Delete review?</h1>
+    <p>You are about to delete your review of <strong>"{{ object.product.title }}"</strong>.</p>
+    <p class="text-muted">This cannot be undone, but you can write a new review later.</p>
+
+    <form method="POST">
+      {% csrf_token %}
+      <div class="form-page__actions">
+        <button type="submit" class="btn btn--danger">Yes, delete</button>
+        <a href="{{ object.product.get_absolute_url }}" class="btn btn--ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

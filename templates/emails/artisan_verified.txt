@@ -1,0 +1,8 @@
+Hi {{ artisan.user.first_name|default:artisan.store_name }},
+
+Great news — your CraftHive store "{{ artisan.store_name }}" has been verified.
+Your products are now visible to all buyers across {{ site_name }}.
+
+You can manage your store from your dashboard.
+
+— The {{ site_name }} team

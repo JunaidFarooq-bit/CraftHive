@@ -1,0 +1,17 @@
+{% extends 'emails/_base.html' %}
+{% block content %}
+<h1 style="font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:0 0 16px;color:#DC2626;">
+  Payment failed
+</h1>
+<p>Hi {{ order.shipping_name }},</p>
+<p>Unfortunately the payment for order <strong>{{ order.order_number }}</strong> did not go through.</p>
+
+<table role="presentation" cellpadding="8" cellspacing="0" border="0" style="margin:16px 0;font-size:14px;">
+  <tr><td><strong>Order:</strong></td><td>{{ order.order_number }}</td></tr>
+  <tr><td><strong>Amount:</strong></td><td>PKR {{ payment.amount|floatformat:0 }}</td></tr>
+  <tr><td><strong>Method:</strong></td><td>{{ payment.get_gateway_display }}</td></tr>
+  {% if payment.error_message %}<tr><td><strong>Reason:</strong></td><td>{{ payment.error_message }}</td></tr>{% endif %}
+</table>
+
+<p>Your order is still saved — sign in and try paying again, or pick a different payment method.</p>
+{% endblock %}

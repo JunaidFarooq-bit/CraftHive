@@ -1,0 +1,17 @@
+{% if recipient == 'artisan' %}New order received on {{ site_name }}.
+
+You have a new order to fulfill.{% else %}Hi {{ order.shipping_name }},
+
+Thank you for your order on {{ site_name }}. We have received it and will notify you once payment is verified.{% endif %}
+
+Order: {{ order.order_number }}
+Total: PKR {{ order.total_amount|floatformat:0 }}
+Status: {{ order.get_status_display }}
+Payment: {{ order.get_payment_method_display }}
+
+Items:
+{% for item in order.items.all %}- {{ item.quantity }} x {{ item.product.title }} — PKR {{ item.subtotal|floatformat:0 }}
+{% endfor %}{% if recipient != 'artisan' %}
+Shipping to: {{ order.shipping_address }}, {{ order.shipping_city }}{% endif %}
+
+— {{ site_name }}

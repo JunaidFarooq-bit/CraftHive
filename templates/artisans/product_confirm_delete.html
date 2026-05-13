@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Remove Product{% endblock %}
+
+{% block content %}
+<div class="container container--narrow">
+  <div class="confirm-page">
+    <h1>Remove Product</h1>
+    <p>Are you sure you want to remove <strong>"{{ object.title }}"</strong> from your store?</p>
+    <p class="text-muted">This will hide the product from buyers but preserve order history.</p>
+
+    <form method="POST">
+      {% csrf_token %}
+      <div class="form-page__actions">
+        <button type="submit" class="btn btn--danger">Yes, Remove It</button>
+        <a href="{% url 'artisans:product_list' %}" class="btn btn--ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

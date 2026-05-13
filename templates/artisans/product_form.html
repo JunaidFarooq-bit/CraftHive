@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% if object %}Edit{% else %}Add{% endif %} Product{% endblock %}
+
+{% block content %}
+<div class="container container--narrow">
+  <div class="form-page">
+    <h1 class="form-page__title">{% if object %}Edit Product{% else %}Add a New Product{% endif %}</h1>
+
+    <form method="POST" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      {{ form|crispy }}
+      <div class="form-page__actions">
+        <button type="submit" class="btn btn--primary">
+          {% if object %}Save Changes{% else %}Publish Product{% endif %}
+        </button>
+        <a href="{% url 'artisans:product_list' %}" class="btn btn--ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

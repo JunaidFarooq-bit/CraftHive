@@ -1,0 +1,16 @@
+{% extends 'emails/_base.html' %}
+{% block content %}
+<h1 style="font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:0 0 16px;">
+  Payment received
+</h1>
+<p>Hi {{ order.shipping_name }},</p>
+<p>We have received your payment for order <strong>{{ order.order_number }}</strong>.
+  The artisan{{ order.items.count|pluralize:"s have,s have" }} been notified and will start preparing your items.</p>
+
+<table role="presentation" cellpadding="8" cellspacing="0" border="0" style="margin:16px 0;font-size:14px;">
+  <tr><td><strong>Order:</strong></td><td>{{ order.order_number }}</td></tr>
+  <tr><td><strong>Amount:</strong></td><td>PKR {{ payment.amount|floatformat:0 }}</td></tr>
+  <tr><td><strong>Method:</strong></td><td>{{ payment.get_gateway_display }}</td></tr>
+  <tr><td><strong>Reference:</strong></td><td>{{ payment.gateway_ref|default:payment.transaction_ref }}</td></tr>
+</table>
+{% endblock %}

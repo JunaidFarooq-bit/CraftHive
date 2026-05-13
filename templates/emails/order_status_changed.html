@@ -1,0 +1,18 @@
+{% extends 'emails/_base.html' %}
+{% block content %}
+<h1 style="font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:0 0 16px;">
+  Order update
+</h1>
+<p>Hi {{ order.shipping_name }},</p>
+<p>The status of your order <strong>{{ order.order_number }}</strong> has changed to
+  <strong>{{ order.get_status_display }}</strong>.</p>
+
+<table role="presentation" cellpadding="8" cellspacing="0" border="0" style="margin:16px 0;font-size:14px;">
+  <tr><td><strong>Total:</strong></td><td>PKR {{ order.total_amount|floatformat:0 }}</td></tr>
+  <tr><td><strong>Payment:</strong></td><td>{{ order.get_payment_method_display }}</td></tr>
+</table>
+
+<p style="font-size:13px;color:#6B7280;">
+  You can track this order in your account on {{ site_name }}.
+</p>
+{% endblock %}

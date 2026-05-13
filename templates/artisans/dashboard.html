@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard — {{ profile.store_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="dashboard-header">
+    <div>
+      <h1 class="dashboard-header__title">{{ profile.store_name }}</h1>
+      <p class="dashboard-header__sub">Artisan Dashboard</p>
+    </div>
+    <a href="{% url 'artisans:product_create' %}" class="btn btn--primary">
+      <i class="bi bi-plus-lg" aria-hidden="true"></i> Add Product
+    </a>
+  </div>
+
+  <!-- Verification Notice -->
+  {% if not profile.is_verified %}
+  <div class="notice notice--warning">
+    <strong><i class="bi bi-hourglass-split" aria-hidden="true"></i> Pending Verification</strong>
+    Your CNIC is under review. Products will be visible to buyers once your account is verified by our team.
+    {% if not profile.cnic_number %}
+      <a href="{% url 'artisans:profile_edit' %}">Add your CNIC</a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- Stats Row -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-card__number">{{ total_products }}</span>
+      <span class="stat-card__label">Active Products</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__number">{{ total_orders }}</span>
+      <span class="stat-card__label">Total Orders</span>
+    </div>
+    <div class="stat-card stat-card--accent">
+      <span class="stat-card__number">{{ pending_orders }}</span>
+      <span class="stat-card__label">Awaiting Action</span>
+    </div>
+  </div>
+
+  <!-- Recent Orders -->
+  <section class="dashboard-section">
+    <div class="dashboard-section__header">
+      <h2>Recent Orders</h2>
+      <a href="{% url 'artisans:order_list' %}" class="btn btn--ghost btn--sm">View all</a>
+    </div>
+
+    {% if recent_orders %}
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Buyer</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th class="text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in recent_orders %}
+          <tr>
+            <td><strong>{{ order.order_number }}</strong></td>
+            <td>{{ order.shipping_name }}</td>
+            <td>PKR {{ order.total_amount|floatformat:0 }}</td>
+            <td><span class="status-badge status-badge--{{ order.status }}">{{ order.get_status_display }}</span></td>
+            <td>{{ order.created_at|date:"M d, Y" }}</td>
+            <td class="text-right">
+              <a href="{% url 'artisans:order_update' order.order_number %}" class="btn btn--ghost btn--xs">Update</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state empty-state--sm">
+      <i class="bi bi-inbox empty-state__icon" aria-hidden="true"></i>
+      <p>No orders yet. Share your store to get your first sale.</p>
+    </div>
+    {% endif %}
+  </section>
+
+  <!-- Quick Links -->
+  <section class="dashboard-section">
+    <h2>Quick Actions</h2>
+    <div class="quick-links">
+      <a href="{% url 'artisans:product_list' %}" class="quick-link">
+        <i class="bi bi-box-seam" aria-hidden="true"></i> Manage Products
+      </a>
+      <a href="{% url 'artisans:profile_edit' %}" class="quick-link">
+        <i class="bi bi-pencil-square" aria-hidden="true"></i> Edit Store Profile
+      </a>
+      <a href="{{ profile.get_absolute_url }}" class="quick-link" target="_blank" rel="noopener">
+        <i class="bi bi-shop" aria-hidden="true"></i> View Public Store
+      </a>
+    </div>
+  </section>
+</div>
+{% endblock %}

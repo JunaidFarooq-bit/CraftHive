@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="container container--narrow">
+  <div class="form-page">
+    <h1>My Profile</h1>
+    <p class="text-muted">
+      <strong>Email:</strong> {{ user.email }}
+      <span class="dot-sep">|</span>
+      <strong>Account type:</strong> {{ user.get_user_type_display }}
+    </p>
+
+    <form method="POST" novalidate>
+      {% csrf_token %}
+      {{ form|crispy }}
+      <div class="form-page__actions">
+        <button type="submit" class="btn btn--primary">Save Changes</button>
+      </div>
+    </form>
+
+    <div class="profile-links">
+      <a href="{% url 'account_change_password' %}">Change Password</a>
+      {% if user.is_artisan %}
+        <span class="dot-sep">|</span>
+        <a href="{% url 'artisans:profile_edit' %}">Edit Store Profile</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

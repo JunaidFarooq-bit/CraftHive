@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Continuing to payment…{% endblock %}
+
+{% block content %}
+<div class="container container--narrow">
+  <div class="confirm-page">
+    <div class="confirmation-hero__icon"><i class="bi bi-arrow-right-circle"></i></div>
+    <h1>Order saved — continuing to payment</h1>
+    <p class="text-muted">Order <strong>{{ order.order_number }}</strong> is awaiting payment.</p>
+
+    <form id="continue-form" method="POST" action="{{ action }}">
+      {% csrf_token %}
+      <input type="hidden" name="gateway" value="{{ gateway }}" />
+      <button type="submit" class="btn btn--primary btn--lg">Continue to {{ order.get_payment_method_display }}</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var f = document.getElementById('continue-form');
+    if (f) { setTimeout(function () { f.submit(); }, 400); }
+  })();
+</script>
+{% endblock %}
