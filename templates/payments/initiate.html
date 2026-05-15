@@ -3,7 +3,10 @@
 {% block title %}Redirecting to {{ gateway.display_name }}…{% endblock %}
 
 {% block content %}
-<div class="container container--narrow">
+{% include 'partials/interior_hero.html' with slug='payment' overline='Secure pay' title='Redirecting…' subtitle='You will complete payment on your bank or wallet’s secure page.' %}
+
+<div class="container interior-stack">
+  <div class="interior-panel interior-panel--narrow">
   <div class="confirm-page">
     <div class="confirmation-hero__icon"><i class="bi bi-shield-lock"></i></div>
     <h1>Redirecting to {{ gateway.display_name }}</h1>
@@ -20,6 +23,7 @@
         <button type="submit" class="btn btn--primary">Continue to {{ gateway.display_name }}</button>
       </noscript>
     </form>
+  </div>
   </div>
 </div>
 

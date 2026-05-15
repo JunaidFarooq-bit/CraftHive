@@ -4,10 +4,10 @@
 {% block title %}Checkout — Step {{ step }} of 2{% endblock %}
 
 {% block content %}
-<div class="container container--narrow">
-  <h1>Checkout</h1>
+{% include 'partials/interior_hero.html' with slug='checkout' overline='Secure checkout' title='Checkout' subtitle='Shipping details and payment in two quick steps.' %}
 
-  <!-- Step indicator -->
+<div class="container interior-stack">
+  <div class="interior-panel">
   <div class="step-indicator">
     <div class="step-indicator__step {% if step >= 1 %}step-indicator__step--active{% endif %}">
       <span class="step-indicator__num">1</span>
@@ -22,7 +22,6 @@
 
   <div class="checkout-layout">
 
-    <!-- Left: Form -->
     <div class="checkout-form">
 
       {% if step == 1 %}
@@ -82,7 +81,6 @@
       {% endif %}
     </div>
 
-    <!-- Right: Order Summary -->
     <aside class="checkout-aside">
       <h3>Order Summary</h3>
       {% for item in cart %}
@@ -97,6 +95,7 @@
       </div>
     </aside>
 
+  </div>
   </div>
 </div>
 {% endblock %}

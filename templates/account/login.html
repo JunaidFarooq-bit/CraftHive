@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load crispy_forms_tags %}
+{% load account %}
+
+{% block title %}{% trans "Sign in" %}{% endblock %}
+
+{% block content %}
+<div class="container interior-stack">
+  <section class="auth-split" aria-labelledby="auth-signin-heading">
+    <div class="auth-split__visual">
+      <p class="auth-split__quote">“Every piece on CraftHive carries the warmth of a real workshop.”</p>
+      <p class="auth-split__cite">— The CraftHive team</p>
+    </div>
+    <div class="auth-split__panel">
+      <h1 id="auth-signin-heading">{% trans "Welcome back" %}</h1>
+      <p class="auth-split__lead">{% trans "Sign in with your email to shop, review orders, or manage your artisan store." %}</p>
+
+      <form method="post" action="{% url 'account_login' %}" novalidate>
+        {% csrf_token %}
+        {{ form|crispy }}
+        {% if redirect_field_value %}
+          <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+        {% endif %}
+        <button type="submit" class="btn btn--primary btn--lg btn--full">{% trans "Sign in" %}</button>
+      </form>
+
+      <p class="auth-split__footer">
+        {% trans "New here?" %} <a href="{% url 'account_signup' %}">{% trans "Create an account" %}</a>
+        · <a href="{% url 'account_reset_password' %}">{% trans "Forgot password?" %}</a>
+      </p>
+    </div>
+  </section>
+</div>
+{% endblock %}

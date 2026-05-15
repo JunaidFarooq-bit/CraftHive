@@ -4,9 +4,11 @@
 {% block title %}{% if mode == 'edit' %}Edit Review{% else %}Write a Review{% endif %}{% endblock %}
 
 {% block content %}
-<div class="container container--narrow">
+{% include 'partials/interior_hero.html' with slug='review' overline='Community' title='Reviews' subtitle='Share how this piece looks, feels, and arrived — it helps other buyers and the artisan.' %}
+
+<div class="container interior-stack">
+  <div class="interior-panel interior-panel--narrow">
   <div class="form-page">
-    <h1>{% if mode == 'edit' %}Edit your review{% else %}Write a review{% endif %}</h1>
     <p class="text-muted">
       For <strong>{{ product.title }}</strong> by
       <a href="{{ product.artisan.get_absolute_url }}">{{ product.artisan.store_name }}</a>
@@ -46,6 +48,7 @@
         {% endif %}
       </div>
     </form>
+  </div>
   </div>
 </div>
 {% endblock %}

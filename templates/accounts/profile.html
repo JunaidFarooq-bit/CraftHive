@@ -4,9 +4,11 @@
 {% block title %}My Profile{% endblock %}
 
 {% block content %}
-<div class="container container--narrow">
+{% include 'partials/interior_hero.html' with slug='profile' overline='Your account' title='Profile' subtitle='Keep your details up to date for a smoother checkout and artisan experience.' %}
+
+<div class="container interior-stack">
+  <div class="interior-panel interior-panel--narrow">
   <div class="form-page">
-    <h1>My Profile</h1>
     <p class="text-muted">
       <strong>Email:</strong> {{ user.email }}
       <span class="dot-sep">|</span>
@@ -28,6 +30,7 @@
         <a href="{% url 'artisans:profile_edit' %}">Edit Store Profile</a>
       {% endif %}
     </div>
+  </div>
   </div>
 </div>
 {% endblock %}

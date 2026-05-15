@@ -3,15 +3,18 @@
 {% block title %}My Products{% endblock %}
 
 {% block content %}
-<div class="container">
-  <div class="page-header">
-    <h1>My Products</h1>
+{% include 'partials/interior_hero.html' with slug='artisan-products' overline='Inventory' title='My products' subtitle='Edit pricing, photos, and stock — buyers see updates instantly when your store is verified.' %}
+
+<div class="container interior-stack">
+  <div class="page-toolbar">
+    <div></div>
     <a href="{% url 'artisans:product_create' %}" class="btn btn--primary">
       <i class="bi bi-plus-lg" aria-hidden="true"></i> Add Product
     </a>
   </div>
 
   {% if products %}
+  <div class="interior-panel interior-panel--flush">
   <div class="table-wrapper">
     <table class="data-table">
       <thead>
@@ -61,15 +64,18 @@
       </tbody>
     </table>
   </div>
+  </div>
 
   {% include 'partials/pagination.html' %}
 
   {% else %}
+  <div class="interior-panel interior-panel--narrow">
   <div class="empty-state">
     <i class="bi bi-box-seam empty-state__icon" aria-hidden="true"></i>
     <h3>No products yet</h3>
     <p>Start by adding your first handmade product.</p>
     <a href="{% url 'artisans:product_create' %}" class="btn btn--primary">Add your first product</a>
+  </div>
   </div>
   {% endif %}
 

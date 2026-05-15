@@ -6,12 +6,153 @@
 
 {% block content %}
 
-<!-- Hero -->
-<section class="hero">
-  <div class="hero__inner">
-    <h1 class="hero__title">Discover Handmade.<br>Support Local Artisans.</h1>
-    <p class="hero__sub">Every product on CraftHive is made by hand, with care, right here in Pakistan.</p>
-    <a href="#catalog" class="btn btn--primary btn--lg">Browse Products</a>
+<!-- Landing hero (split layout) -->
+<section class="landing-hero" aria-labelledby="landing-hero-heading">
+  <div class="landing-hero__content">
+    <p class="landing-hero__overline">— Welcome to CraftHive</p>
+    <h1 id="landing-hero-heading" class="landing-hero__title">
+      Discover <em>Handmade.</em><br>
+      Support <em>Local Artisans.</em>
+    </h1>
+    <p class="landing-hero__sub">
+      Every piece tells a story. Made by hand, with care and passion, right here in Pakistan.
+    </p>
+    <div class="landing-hero__cta">
+      <a href="#catalog" class="btn btn--primary btn--lg">Shop Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      <a href="#catalog" class="btn btn--outline btn--lg landing-hero__cta-secondary">
+        Explore Artisans <i class="bi bi-shop-window" aria-hidden="true"></i>
+      </a>
+    </div>
+    <div class="landing-hero__social" aria-label="Customer satisfaction">
+      <div class="landing-hero__avatars" aria-hidden="true">
+        <span class="landing-hero__avatar"></span>
+        <span class="landing-hero__avatar"></span>
+        <span class="landing-hero__avatar"></span>
+        <span class="landing-hero__avatar"></span>
+      </div>
+      <div class="landing-hero__social-text">
+        <p class="landing-hero__social-line"><strong>Join 2,000+</strong> happy customers</p>
+        <p class="landing-hero__rating">
+          <span class="landing-hero__stars" aria-hidden="true">★★★★★</span>
+          <span>4.9 <span class="text-muted">(320 reviews)</span></span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="landing-hero__visual">
+    <div class="landing-hero__figure">
+      <img
+        src="{{ landing_hero_image }}"
+        alt=""
+        class="landing-hero__img"
+        width="700"
+        height="875"
+        loading="eager"
+        decoding="async"
+      />
+      <div class="landing-hero__trust-pill" role="group" aria-label="Our promises">
+        <div class="landing-hero__trust-item">
+          <i class="bi bi-palette" aria-hidden="true"></i>
+          <span>100% Handmade</span>
+        </div>
+        <div class="landing-hero__trust-item">
+          <i class="bi bi-geo-alt" aria-hidden="true"></i>
+          <span>Local Artisans</span>
+        </div>
+        <div class="landing-hero__trust-item">
+          <i class="bi bi-leaf" aria-hidden="true"></i>
+          <span>Sustainable</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust bar -->
+<section class="landing-trust-bar" aria-label="Why shop with us">
+  <div class="landing-trust-bar__inner">
+    <div class="landing-trust-bar__item">
+      <i class="bi bi-shield-check" aria-hidden="true"></i>
+      <div>
+        <strong>Secure Payments</strong>
+        <span>100% secure checkout</span>
+      </div>
+    </div>
+    <div class="landing-trust-bar__item">
+      <i class="bi bi-arrow-return-left" aria-hidden="true"></i>
+      <div>
+        <strong>Easy Returns</strong>
+        <span>Hassle-free returns</span>
+      </div>
+    </div>
+    <div class="landing-trust-bar__item">
+      <i class="bi bi-truck" aria-hidden="true"></i>
+      <div>
+        <strong>Fast Delivery</strong>
+        <span>Across Pakistan</span>
+      </div>
+    </div>
+    <div class="landing-trust-bar__item">
+      <i class="bi bi-headset" aria-hidden="true"></i>
+      <div>
+        <strong>Customer Support</strong>
+        <span>We're here to help</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About (anchor target for nav) -->
+<section class="landing-about" id="about-crafthive" aria-labelledby="about-heading">
+  <div class="container landing-about__inner">
+    <h2 id="about-heading" class="visually-hidden">About CraftHive</h2>
+    <p class="landing-about__text">
+      CraftHive connects you with verified makers across Pakistan. When you shop here, you support families, preserve traditional skills, and bring home pieces that last.
+    </p>
+  </div>
+</section>
+
+<!-- Shop by category -->
+<section class="landing-categories" id="categories" aria-labelledby="categories-heading">
+  <div class="landing-categories__decor landing-categories__decor--tl" aria-hidden="true"></div>
+  <div class="landing-categories__decor landing-categories__decor--br" aria-hidden="true"></div>
+  <div class="container">
+    <header class="landing-categories__header">
+      <p class="landing-section-label">Shop by category</p>
+      <h2 id="categories-heading" class="landing-categories__title">Find Something You'll Love</h2>
+      <p class="landing-categories__sub">Explore our wide range of handmade products.</p>
+    </header>
+
+    {% if showcase_categories %}
+    <div class="landing-cat-grid">
+      {% for item in showcase_categories %}
+      <a href="{% url 'products:home' %}?category={{ item.category.pk }}" class="landing-cat-card">
+        <div class="landing-cat-card__media">
+          {% if item.cover and item.cover.image %}
+            <img src="{{ item.cover.image.url }}" alt="" class="landing-cat-card__img" loading="lazy" width="600" height="480" />
+          {% else %}
+            <img src="{{ item.fallback_image }}" alt="" class="landing-cat-card__img" loading="lazy" width="600" height="480" />
+          {% endif %}
+        </div>
+        <div class="landing-cat-card__label">
+          {% if item.category.icon %}
+            <i class="bi {{ item.category.icon }}" aria-hidden="true"></i>
+          {% else %}
+            <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+          {% endif %}
+          <div>
+            <strong>{{ item.category.name }}</strong>
+            <span>{{ item.count }} product{{ item.count|pluralize }}</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="landing-categories__footer">
+      <a href="#catalog" class="btn btn--primary btn--lg">View All Products <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
   </div>
 </section>
 
@@ -19,7 +160,6 @@
 <section class="filter-bar" id="catalog">
   <div class="container">
 
-    <!-- Top-level category pills -->
     <div class="filter-bar__cats">
       <a href="{% url 'products:home' %}"
          class="cat-pill {% if not selected_top_category %}cat-pill--active{% endif %}">All</a>
@@ -32,23 +172,21 @@
       {% endfor %}
     </div>
 
-    <!-- Subcategory pills (only when a top-level category is selected) -->
     {% if selected_top_category and selected_top_category.children.all %}
     <div class="filter-bar__subcats">
       <a href="?category={{ selected_top_category.pk }}"
-         class="subcat-pill {% if selected_category.pk == selected_top_category.pk %}subcat-pill--active{% endif %}">
+         class="subcat-pill {% if selected_category and selected_category.pk == selected_top_category.pk %}subcat-pill--active{% endif %}">
         All in {{ selected_top_category.name }}
       </a>
       {% for sub in selected_top_category.children.all %}
         <a href="?category={{ sub.pk }}"
-           class="subcat-pill {% if selected_category.pk == sub.pk %}subcat-pill--active{% endif %}">
+           class="subcat-pill {% if selected_category and selected_category.pk == sub.pk %}subcat-pill--active{% endif %}">
           {{ sub.name }}
         </a>
       {% endfor %}
     </div>
     {% endif %}
 
-    <!-- Filter form: price + stock + sort -->
     <form method="GET" action="{% url 'products:home' %}" class="filter-bar__form" role="search">
       {% if request.GET.q %}<input type="hidden" name="q" value="{{ request.GET.q }}" />{% endif %}
       {% if request.GET.category %}<input type="hidden" name="category" value="{{ request.GET.category }}" />{% endif %}
@@ -87,7 +225,6 @@
       {% endif %}
     </form>
 
-    <!-- Form errors (e.g. min > max) -->
     {% if search_form.errors %}
       <div class="notice notice--warning notice--sm">
         {% for field, errors in search_form.errors.items %}
@@ -96,7 +233,6 @@
       </div>
     {% endif %}
 
-    <!-- Active filter chips -->
     {% if active_chips %}
     <div class="filter-bar__chips" aria-label="Active filters">
       {% for chip in active_chips %}
@@ -168,7 +304,6 @@
         {% endfor %}
       </div>
 
-      <!-- Pagination (preserves filters) -->
       {% if page_obj.has_other_pages %}
       <nav class="pagination" aria-label="Product pages">
         {% if page_obj.has_previous %}

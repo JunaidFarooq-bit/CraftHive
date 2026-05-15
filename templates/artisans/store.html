@@ -3,32 +3,40 @@
 
 {% block title %}{{ artisan.store_name }}{% endblock %}
 
+{% block body_class %}store-page{% endblock %}
+
 {% block content %}
-<div class="container">
-  <!-- Store Header -->
-  <div class="store-header">
+<header class="interior-hero interior-hero--store"{% if artisan.profile_picture %} style="--interior-bg: url('{{ artisan.profile_picture.url }}');"{% endif %} role="banner">
+  <div class="interior-hero__inner container">
+    <p class="interior-hero__overline">Meet the maker</p>
+    <h1 class="interior-hero__title">{{ artisan.store_name }}</h1>
+    <p class="interior-hero__sub">{% if artisan.bio %}{{ artisan.bio|truncatechars:140 }}{% else %}Handmade pieces from a verified CraftHive artisan.{% endif %}</p>
+  </div>
+</header>
+
+<div class="container interior-stack">
+  <div class="store-banner">
     {% if artisan.profile_picture %}
-      <img src="{{ artisan.profile_picture.url }}" alt="{{ artisan.store_name }}" class="store-header__avatar" />
+      <img src="{{ artisan.profile_picture.url }}" alt="{{ artisan.store_name }}" class="store-banner__avatar" />
     {% else %}
-      <div class="store-header__avatar-placeholder">
-        <i class="bi bi-shop" aria-hidden="true"></i>
+      <div class="store-banner__avatar--placeholder" aria-hidden="true">
+        <i class="bi bi-shop"></i>
       </div>
     {% endif %}
-    <div class="store-header__info">
-      <h1 class="store-header__name">
+    <div class="store-banner__body">
+      <h2 class="store-banner__name">
         {{ artisan.store_name }}
         {% if artisan.is_verified %}
           <span class="badge badge--verified" title="Verified by CraftHive">
             <i class="bi bi-patch-check-fill" aria-hidden="true"></i> Verified
           </span>
         {% endif %}
-      </h1>
-      {% if artisan.bio %}<p class="store-header__bio">{{ artisan.bio }}</p>{% endif %}
-      <p class="store-header__count">{{ products|length }} product{{ products|length|pluralize }}</p>
+      </h2>
+      {% if artisan.bio %}<p class="store-banner__bio">{{ artisan.bio }}</p>{% endif %}
+      <p class="store-banner__count">{{ products|length }} product{{ products|length|pluralize }} in this shop</p>
     </div>
   </div>
 
-  <!-- Products -->
   {% if products %}
     <div class="product-grid">
       {% for product in products %}
@@ -44,7 +52,7 @@
           {% wishlist_button product "wishlist-btn--floating" %}
         </a>
         <div class="product-card__body">
-          <h2 class="product-card__title"><a href="{{ product.get_absolute_url }}">{{ product.title }}</a></h2>
+          <h3 class="product-card__title"><a href="{{ product.get_absolute_url }}">{{ product.title }}</a></h3>
           <p class="product-card__price">{{ product.formatted_price }}</p>
           {% if user.is_authenticated and user.is_buyer and product.is_in_stock %}
           <form method="POST" action="{% url 'orders:add_to_cart' product.pk %}">
@@ -57,7 +65,12 @@
       {% endfor %}
     </div>
   {% else %}
-    <div class="empty-state"><p>This artisan hasn't listed any products yet.</p></div>
+    <div class="interior-panel interior-panel--narrow">
+    <div class="empty-state">
+      <p>This artisan hasn’t listed any products yet. Check back soon.</p>
+      <a href="{% url 'products:home' %}" class="btn btn--outline">Back to shop</a>
+    </div>
+    </div>
   {% endif %}
 </div>
 {% endblock %}

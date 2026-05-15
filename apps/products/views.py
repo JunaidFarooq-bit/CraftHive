@@ -1,8 +1,41 @@
 from django.db.models import Q
+from django.templatetags.static import static
 from django.views.generic import DetailView, ListView
 
 from .forms import ProductSearchForm
 from .models import Category, Product
+
+# Editorial imagery when categories have no product photos yet (warm, organic stock).
+_LANDING_HERO_IMAGE = 'img/landing-hero.jpg'
+_CATEGORY_FALLBACK_IMAGES = [
+    'https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&w=900&q=85',
+    'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85',
+    'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85',
+    'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=85',
+    'https://images.unsplash.com/photo-1584990347449-a8ebe53ae128?auto=format&fit=crop&w=900&q=85',
+    'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=85',
+]
+
+
+def _showcase_categories(limit=6):
+    """
+    Top-level categories with active product counts and a cover product image
+    for the homepage category grid.
+    """
+    rows = []
+    for i, cat in enumerate(Category.objects.filter(parent=None).order_by('name')[:limit]):
+        qs = Product.objects.active().filter(
+            Q(category=cat) | Q(category__parent=cat),
+        )
+        rows.append(
+            {
+                'category': cat,
+                'count': qs.count(),
+                'cover': qs.exclude(image='').first(),
+                'fallback_image': _CATEGORY_FALLBACK_IMAGES[i % len(_CATEGORY_FALLBACK_IMAGES)],
+            },
+        )
+    return rows
 
 
 SORT_MAP = {
@@ -84,6 +117,9 @@ class ProductListView(ListView):
         params = self.request.GET.copy()
         params.pop('page', None)
         ctx['querystring_no_page'] = params.urlencode()
+
+        ctx['showcase_categories'] = _showcase_categories()
+        ctx['landing_hero_image'] = static(_LANDING_HERO_IMAGE)
 
         return ctx
 

@@ -4,17 +4,21 @@
 {% block title %}Edit Store Profile{% endblock %}
 
 {% block content %}
-<div class="container container--narrow">
+{% include 'partials/interior_hero.html' with slug='profile' overline='Storefront' title='Edit store profile' subtitle='Your photo and story appear on your public shop — make them as warm as your work.' %}
+
+<div class="container interior-stack">
+  <div class="interior-panel interior-panel--narrow">
   <div class="form-page">
-    <h1>Edit Store Profile</h1>
+
     <form method="POST" enctype="multipart/form-data" novalidate>
       {% csrf_token %}
       {{ form|crispy }}
       <div class="form-page__actions">
-        <button type="submit" class="btn btn--primary">Save Profile</button>
+        <button type="submit" class="btn btn--primary">Save profile</button>
         <a href="{% url 'artisans:dashboard' %}" class="btn btn--ghost">Cancel</a>
       </div>
     </form>
+  </div>
   </div>
 </div>
 {% endblock %}

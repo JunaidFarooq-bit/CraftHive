@@ -86,6 +86,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'apps.orders.context_processors.cart_count',     # cart badge in navbar
                 'apps.wishlist.context_processors.wishlist_ids', # heart state + count
+                'apps.products.context_processors.navigation_categories',
             ],
         },
     },

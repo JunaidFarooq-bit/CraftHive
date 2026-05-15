@@ -3,20 +3,23 @@
 {% block title %}Confirm Email{% endblock %}
 
 {% block content %}
-<div class="container container--narrow">
-  <div class="confirm-page">
-    <h1>Confirm Your Email</h1>
+{% include 'partials/interior_hero.html' with slug='account' overline='Security' title='Confirm your email' subtitle='One tap and you are ready to shop or open your artisan store.' %}
+
+<div class="container interior-stack">
+  <div class="interior-panel interior-panel--narrow">
+    <div class="confirm-page">
     {% if confirmation %}
       <p>Please confirm that <strong>{{ confirmation.email_address.email }}</strong> is your email address for CraftHive.</p>
       <form method="POST">
         {% csrf_token %}
-        <button type="submit" class="btn btn--primary btn--lg">Yes, Confirm Email</button>
+        <button type="submit" class="btn btn--primary btn--lg" style="margin-top:1rem">Yes, confirm email</button>
       </form>
     {% else %}
       <div class="notice notice--warning">
         <p>This email confirmation link is invalid or has expired. <a href="{% url 'account_email' %}">Request a new confirmation email</a>.</p>
       </div>
     {% endif %}
+    </div>
   </div>
 </div>
 {% endblock %}
