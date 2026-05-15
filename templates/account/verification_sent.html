@@ -3,15 +3,18 @@
 {% block title %}Verify Your Email{% endblock %}
 
 {% block content %}
-<div class="container container--narrow">
-  <div class="confirm-page">
-    <div class="confirmation-hero__icon" aria-hidden="true">
-      <i class="bi bi-envelope-check"></i>
+{% include 'partials/interior_hero.html' with slug='account' overline='Almost there' title='Check your inbox' subtitle='We sent a verification link so we know this email belongs to you.' %}
+
+<div class="container interior-stack">
+  <div class="interior-panel interior-panel--narrow">
+    <div class="confirm-page">
+      <div class="confirmation-hero__icon" aria-hidden="true">
+        <i class="bi bi-envelope-check"></i>
+      </div>
+      <p style="max-width:40ch;margin:0 auto 1rem">We’ve sent a verification link to your email address. Click the link to activate your CraftHive account.</p>
+      <p class="text-muted">If you don’t see it in a few minutes, check your spam folder.</p>
+      <a href="{% url 'products:home' %}" class="btn btn--outline" style="margin-top:1rem">Return to home</a>
     </div>
-    <h1>Check Your Inbox</h1>
-    <p>We've sent a verification link to your email address. Click the link to activate your CraftHive account.</p>
-    <p class="text-muted">If you don't see it in a few minutes, check your spam folder.</p>
-    <a href="{% url 'products:home' %}" class="btn btn--ghost">Return to Home</a>
   </div>
 </div>
 {% endblock %}

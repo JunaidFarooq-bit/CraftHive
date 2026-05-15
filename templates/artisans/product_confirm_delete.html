@@ -3,19 +3,23 @@
 {% block title %}Remove Product{% endblock %}
 
 {% block content %}
-<div class="container container--narrow">
+{% include 'partials/interior_hero.html' with slug='default' overline='Catalog' title='Remove product' subtitle='Hidden products no longer appear in search — past orders stay intact.' %}
+
+<div class="container interior-stack">
+  <div class="interior-panel interior-panel--narrow">
   <div class="confirm-page">
-    <h1>Remove Product</h1>
-    <p>Are you sure you want to remove <strong>"{{ object.title }}"</strong> from your store?</p>
+    <h1>Remove from store?</h1>
+    <p>Are you sure you want to remove <strong>“{{ object.title }}”</strong> from your store?</p>
     <p class="text-muted">This will hide the product from buyers but preserve order history.</p>
 
     <form method="POST">
       {% csrf_token %}
-      <div class="form-page__actions">
-        <button type="submit" class="btn btn--danger">Yes, Remove It</button>
+      <div class="form-page__actions" style="justify-content:center">
+        <button type="submit" class="btn btn--danger">Yes, remove it</button>
         <a href="{% url 'artisans:product_list' %}" class="btn btn--ghost">Cancel</a>
       </div>
     </form>
+  </div>
   </div>
 </div>
 {% endblock %}

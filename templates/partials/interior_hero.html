@@ -1,0 +1,8 @@
+{# Page title band with photo + forest overlay. Pass: slug, overline, title, subtitle (optional) #}
+<header class="interior-hero interior-hero--{{ slug }}" role="banner">
+  <div class="interior-hero__inner container">
+    {% if overline %}<p class="interior-hero__overline">{{ overline }}</p>{% endif %}
+    <h1 class="interior-hero__title">{{ title }}</h1>
+    {% if subtitle %}<p class="interior-hero__sub">{{ subtitle }}</p>{% endif %}
+  </div>
+</header>

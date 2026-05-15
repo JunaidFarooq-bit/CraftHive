@@ -6,11 +6,20 @@
 {% block title %}{{ product.title }}{% endblock %}
 {% block meta_description %}{{ product.description|truncatechars:150 }}{% endblock %}
 
+{% block body_class %}product-detail-page{% endblock %}
+
 {% block content %}
-<div class="container container--narrow">
+<header class="interior-hero interior-hero--product"{% if product.image %} style="--interior-bg: url('{{ product.image.url }}');"{% endif %} role="banner">
+  <div class="interior-hero__inner container">
+    <p class="interior-hero__overline">Handmade in Pakistan</p>
+    <h1 class="interior-hero__title">{{ product.title }}</h1>
+    <p class="interior-hero__sub">by {{ product.artisan.store_name }}{% if product.category %} · {{ product.category.name }}{% endif %}</p>
+  </div>
+</header>
+
+<div class="container interior-stack">
   <div class="product-detail">
 
-    <!-- Image -->
     <div class="product-detail__gallery">
       {% if product.image %}
         <img src="{{ product.image.url }}" alt="{{ product.title }}" class="product-detail__img" />
@@ -21,7 +30,6 @@
       {% endif %}
     </div>
 
-    <!-- Info -->
     <div class="product-detail__info">
       <div class="product-detail__meta">
         <a href="{{ product.artisan.get_absolute_url }}" class="product-detail__artisan-link">
@@ -37,7 +45,7 @@
         {% endif %}
       </div>
 
-      <h1 class="product-detail__title">{{ product.title }}</h1>
+      <h2 class="product-detail__title visually-hidden">{{ product.title }}</h2>
 
       {% if review_summary.count %}
       <p class="product-detail__rating">
@@ -66,7 +74,6 @@
         {{ product.description|linebreaks }}
       </div>
 
-      <!-- Add to Cart + Wishlist -->
       <div class="product-detail__cta">
         {% if product.is_in_stock %}
           {% if user.is_authenticated and user.is_buyer %}
@@ -83,7 +90,6 @@
         {% wishlist_button product "wishlist-btn--lg" %}
       </div>
 
-      <!-- Artisan Card -->
       <div class="artisan-card">
         {% if product.artisan.profile_picture %}
           <img src="{{ product.artisan.profile_picture.url }}" alt="{{ product.artisan.store_name }}" class="artisan-card__avatar" />
@@ -102,9 +108,8 @@
       </div>
     </div>
 
-  </div><!-- /product-detail -->
+  </div>
 
-  <!-- Reviews -->
   <section class="reviews-section">
     <div class="reviews-section__header">
       <h2 class="section-title">Customer Reviews</h2>
@@ -170,24 +175,27 @@
     {% endfor %}
   </section>
 
-  <!-- Related Products -->
   {% if related_products %}
   <section class="related-products">
     <h2 class="section-title">More from {{ product.artisan.store_name }}</h2>
     <div class="product-grid product-grid--4">
       {% for rp in related_products %}
-      <article class="product-card product-card--sm">
-        <a href="{{ rp.get_absolute_url }}">
+      <article class="product-card product-card--related">
+        <a href="{{ rp.get_absolute_url }}" class="product-card__img-link">
           {% if rp.image %}
             <img src="{{ rp.image.url }}" alt="{{ rp.title }}" class="product-card__img" loading="lazy" />
           {% else %}
-            <div class="product-card__img-placeholder product-card__img-placeholder--sm">
+            <div class="product-card__img-placeholder">
               <i class="bi bi-image" aria-hidden="true"></i>
             </div>
           {% endif %}
-          <p class="product-card__title product-card__title--sm">{{ rp.title }}</p>
-          <p class="product-card__price">{{ rp.formatted_price }}</p>
         </a>
+        <div class="product-card__body">
+          <h3 class="product-card__title">
+            <a href="{{ rp.get_absolute_url }}">{{ rp.title }}</a>
+          </h3>
+          <p class="product-card__price">{{ rp.formatted_price }}</p>
+        </div>
       </article>
       {% endfor %}
     </div>

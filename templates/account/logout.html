@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Sign out" %}{% endblock %}
+
+{% block content %}
+<div class="container interior-stack">
+  <div class="interior-panel interior-panel--narrow">
+    <div class="confirm-page">
+      <h1>{% trans "Sign out" %}</h1>
+      <p>{% trans "Are you sure you want to sign out?" %}</p>
+      <form method="post" action="{% url 'account_logout' %}">
+        {% csrf_token %}
+        {% if redirect_field_value %}
+          <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+        {% endif %}
+        <div class="form-page__actions" style="justify-content:center;margin-top:1.5rem">
+          <button type="submit" class="btn btn--primary">{% trans "Sign out" %}</button>
+          <a href="{% url 'products:home' %}" class="btn btn--ghost">{% trans "Cancel" %}</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

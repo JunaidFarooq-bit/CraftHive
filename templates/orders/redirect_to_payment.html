@@ -3,10 +3,13 @@
 {% block title %}Continuing to payment…{% endblock %}
 
 {% block content %}
-<div class="container container--narrow">
+{% include 'partials/interior_hero.html' with slug='payment' overline='Checkout' title='Order saved' subtitle='We are taking you to your payment provider to finish securely.' %}
+
+<div class="container interior-stack">
+  <div class="interior-panel interior-panel--narrow">
   <div class="confirm-page">
     <div class="confirmation-hero__icon"><i class="bi bi-arrow-right-circle"></i></div>
-    <h1>Order saved — continuing to payment</h1>
+    <h1>Continuing to payment</h1>
     <p class="text-muted">Order <strong>{{ order.order_number }}</strong> is awaiting payment.</p>
 
     <form id="continue-form" method="POST" action="{{ action }}">
@@ -14,6 +17,7 @@
       <input type="hidden" name="gateway" value="{{ gateway }}" />
       <button type="submit" class="btn btn--primary btn--lg">Continue to {{ order.get_payment_method_display }}</button>
     </form>
+  </div>
   </div>
 </div>
 

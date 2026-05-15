@@ -3,18 +3,18 @@
 {% block title %}Dashboard — {{ profile.store_name }}{% endblock %}
 
 {% block content %}
-<div class="container">
+{% include 'partials/interior_hero.html' with slug='dashboard' overline='Seller hub' title=profile.store_name subtitle='Manage listings, fulfill orders, and grow your handmade business on CraftHive.' %}
+
+<div class="container interior-stack">
   <div class="dashboard-header">
     <div>
-      <h1 class="dashboard-header__title">{{ profile.store_name }}</h1>
-      <p class="dashboard-header__sub">Artisan Dashboard</p>
+      <p class="dashboard-header__sub">Artisan dashboard</p>
     </div>
     <a href="{% url 'artisans:product_create' %}" class="btn btn--primary">
       <i class="bi bi-plus-lg" aria-hidden="true"></i> Add Product
     </a>
   </div>
 
-  <!-- Verification Notice -->
   {% if not profile.is_verified %}
   <div class="notice notice--warning">
     <strong><i class="bi bi-hourglass-split" aria-hidden="true"></i> Pending Verification</strong>
@@ -25,7 +25,6 @@
   </div>
   {% endif %}
 
-  <!-- Stats Row -->
   <div class="stats-grid">
     <div class="stat-card">
       <span class="stat-card__number">{{ total_products }}</span>
@@ -41,7 +40,6 @@
     </div>
   </div>
 
-  <!-- Recent Orders -->
   <section class="dashboard-section">
     <div class="dashboard-section__header">
       <h2>Recent Orders</h2>
@@ -85,7 +83,6 @@
     {% endif %}
   </section>
 
-  <!-- Quick Links -->
   <section class="dashboard-section">
     <h2>Quick Actions</h2>
     <div class="quick-links">

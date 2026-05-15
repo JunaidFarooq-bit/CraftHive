@@ -3,12 +3,13 @@
 {% block title %}Test Sandbox — Simulated Gateway{% endblock %}
 
 {% block content %}
-<div class="container container--narrow">
+{% include 'partials/interior_hero.html' with slug='payment' overline='Developer' title='Sandbox payment' subtitle='Simulate provider responses when PAYMENTS_TEST_MODE is enabled.' %}
+
+<div class="container interior-stack">
+  <div class="interior-panel interior-panel--narrow">
   <div class="form-page">
     <span class="badge badge--inactive">SANDBOX — no real money moves</span>
-    <h1>Simulated payment gateway</h1>
-    <p class="text-muted">
-      You are seeing this page because <code>PAYMENTS_TEST_MODE=True</code>.
+    <p class="text-muted" style="margin-top:1rem">
       Choose an outcome to continue the flow as if a real provider had returned that result.
     </p>
 
@@ -25,6 +26,7 @@
       <button type="submit" name="outcome" value="failed"    class="btn btn--danger btn--ghost">Decline</button>
       <button type="submit" name="outcome" value="cancelled" class="btn btn--ghost">Cancel</button>
     </form>
+  </div>
   </div>
 </div>
 {% endblock %}

@@ -3,12 +3,12 @@
 {% block title %}Orders Received{% endblock %}
 
 {% block content %}
-<div class="container">
-  <div class="page-header">
-    <h1>Orders Received</h1>
-  </div>
+{% include 'partials/interior_hero.html' with slug='artisan-orders' overline='Fulfillment' title='Orders received' subtitle='Update status as you pack and ship — buyers get notified at each step.' %}
+
+<div class="container interior-stack">
 
   {% if orders %}
+  <div class="interior-panel interior-panel--flush">
   <div class="table-wrapper">
     <table class="data-table">
       <thead>
@@ -41,13 +41,17 @@
       </tbody>
     </table>
   </div>
+  </div>
   {% include 'partials/pagination.html' %}
   {% else %}
+  <div class="interior-panel interior-panel--narrow">
   <div class="empty-state">
     <i class="bi bi-inbox empty-state__icon" aria-hidden="true"></i>
     <h3>No orders yet</h3>
     <p>You will see orders here as soon as buyers purchase your products.</p>
   </div>
+  </div>
   {% endif %}
+
 </div>
 {% endblock %}
